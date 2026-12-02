@@ -1,0 +1,14 @@
+@use 'sass:math';
+@use '@/shared/styles/variables';
+
+@function rem($pixels) {
+  @return math.div($pixels, 16) * 1rem;
+}
+
+@function space($steps) {
+  @return $steps * variables.$space-unit;
+}
+
+@function content-width($gutter) {
+  @return min(100% - 2 * $gutter, variables.$content-max-width);
+}

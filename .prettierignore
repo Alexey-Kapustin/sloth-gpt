@@ -1,0 +1,7 @@
+node_modules
+dist
+dist-ssr
+.idea
+.husky/_
+package-lock.json
+public/assets

@@ -1,0 +1,9 @@
+@use '@/shared/styles/variables';
+
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: variables.$radius-round;
+  background: var(--tint);
+}

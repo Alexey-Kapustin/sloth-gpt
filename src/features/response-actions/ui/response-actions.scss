@@ -1,0 +1,30 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.response-actions,
+.response-actions__pages,
+.response-actions__tools {
+  display: flex;
+  align-items: center;
+}
+.response-actions {
+  margin-top: functions.space(3);
+  gap: functions.space(3);
+  flex-wrap: wrap;
+  color: var(--text);
+}
+.response-actions__pages {
+  gap: functions.space(2);
+  font-size: variables.$font-small;
+  font-weight: 600;
+}
+.response-actions__tools {
+  flex-wrap: wrap;
+  gap: functions.space(4);
+}
+
+@media (max-width: variables.$mobile-max) {
+  .response-actions__tools {
+    gap: functions.space(3);
+  }
+}

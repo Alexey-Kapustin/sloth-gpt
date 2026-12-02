@@ -1,0 +1,26 @@
+@use '@/shared/styles/variables';
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: variables.$radius-round;
+  width: variables.$control-medium;
+  height: variables.$control-medium;
+}
+.icon-button:hover:not(:disabled),
+.icon-button[aria-pressed='true'] {
+  background: var(--tint);
+}
+.icon-button--outlined {
+  border: 1px solid var(--border);
+}
+
+.icon-button--compact {
+  width: variables.$control-small;
+  height: variables.$control-small;
+}
+.icon-button--large {
+  width: variables.$control-large;
+  height: variables.$control-large;
+}

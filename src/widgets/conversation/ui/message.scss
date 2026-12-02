@@ -1,0 +1,90 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.message {
+  display: flex;
+  align-items: flex-start;
+  gap: functions.space(3);
+}
+.message__avatar {
+  width: variables.$control-large;
+  height: variables.$control-large;
+  border-radius: variables.$radius-round;
+  flex: none;
+}
+.message__body {
+  flex: 1;
+  min-width: 0;
+}
+.message__header {
+  min-height: functions.rem(24);
+  display: flex;
+  align-items: center;
+  gap: functions.space(3);
+  margin-bottom: functions.space(1);
+}
+.message__author {
+  font-size: variables.$font-body;
+  letter-spacing: functions.rem(-0.112);
+}
+.message__time {
+  font-size: variables.$font-small;
+  font-weight: 500;
+  letter-spacing: functions.rem(-0.084);
+  color: var(--muted);
+}
+.message__bubble {
+  width: fit-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: functions.space(3);
+  border-radius: variables.$radius-large;
+  background: var(--soft);
+  color: var(--text);
+  font-size: variables.$font-body;
+  line-height: functions.rem(26);
+}
+.message__text,
+.message__point {
+  white-space: pre-wrap;
+}
+.message__points {
+  margin-top: 1lh;
+  padding-left: 1.5em;
+}
+.message__image {
+  width: min(functions.rem(480), 100%);
+  height: functions.rem(260);
+  object-fit: cover;
+  border-radius: variables.$radius-large;
+  border: 1px solid #02061729;
+}
+
+@media (max-width: variables.$mobile-max) {
+  .message {
+    gap: functions.space(2);
+  }
+  .message__avatar {
+    width: variables.$control-medium;
+    height: variables.$control-medium;
+  }
+  .message__bubble {
+    font-size: variables.$font-small;
+    line-height: functions.rem(22);
+  }
+  .message--first {
+    gap: functions.space(3);
+  }
+  .message__avatar--first {
+    width: variables.$control-large;
+    height: variables.$control-large;
+  }
+  .message__bubble--first {
+    font-size: variables.$font-body;
+    line-height: functions.rem(26);
+  }
+  .message__image {
+    width: 100%;
+    height: functions.rem(180);
+  }
+}

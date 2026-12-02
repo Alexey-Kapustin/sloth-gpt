@@ -1,0 +1,7 @@
+@use '@/shared/styles/functions';
+
+.app__loading {
+  min-height: 100dvh;
+  padding: functions.space(5);
+  background: var(--surface);
+}

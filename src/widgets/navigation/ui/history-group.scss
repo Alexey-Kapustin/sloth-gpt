@@ -1,0 +1,50 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.history-group {
+  padding: functions.space(2) 0;
+  box-shadow: inset 0 1px var(--border);
+}
+.history-group__heading {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  height: functions.rem(52);
+  gap: functions.space(2);
+  padding: functions.space(1) functions.space(6) 0;
+}
+.history-group__title {
+  font-size: variables.$font-heading;
+  letter-spacing: functions.rem(-0.144);
+}
+.history-group__count {
+  margin-left: auto;
+  font-size: variables.$font-body;
+  font-weight: 500;
+  color: var(--text);
+}
+.history-group__caret--collapsed {
+  transform: rotate(-90deg);
+}
+.history-group__chat {
+  display: block;
+  width: 100%;
+  height: functions.rem(46);
+  text-align: left;
+  padding: 0 functions.space(6);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+  font-size: variables.$font-body;
+  letter-spacing: functions.rem(-0.112);
+}
+.history-group__chat[aria-current] {
+  background: var(--tint);
+  box-shadow: inset -4px 0 var(--brand);
+}
+
+.history-group__chat:hover {
+  background: var(--tint);
+}

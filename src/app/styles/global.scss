@@ -1,0 +1,74 @@
+@use '@fontsource-variable/plus-jakarta-sans';
+:root {
+  view-transition-name: none;
+  font-family: 'Plus Jakarta Sans Variable', sans-serif;
+  --surface: #fff;
+  --soft: #f8fafc;
+  --ink: #1e293b;
+  --text: #475569;
+  --muted: #94a3b8;
+  --border: #cbd5e1;
+  --divider: #e2e8f0;
+  --tint: #eef2ff;
+  --brand: #4f46e5;
+  --backdrop: #0f172a55;
+  --icon-filter: none;
+  color: var(--ink);
+  background: var(--surface);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --surface: #121826;
+  --soft: #1e293b;
+  --ink: #f1f5f9;
+  --text: #cbd5e1;
+  --muted: #a4b2c7;
+  --border: #48566c;
+  --divider: #334155;
+  --tint: #34365c;
+  --icon-filter: brightness(1.7);
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+p,
+ol {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+img,
+picture {
+  display: block;
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

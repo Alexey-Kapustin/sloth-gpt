@@ -1,0 +1,29 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.logo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: functions.rem(32);
+  height: functions.rem(32);
+  overflow: hidden;
+  border-radius: variables.$radius-medium;
+  background: var(--brand);
+  border: 0.5px solid #ffffff52;
+  box-shadow: 0 4px 8px #4f46e51a;
+}
+.logo::before {
+  content: '';
+  position: absolute;
+  width: 61.388px;
+  height: 35.079px;
+  background: url('/assets/logo-background.png') center / cover;
+  transform: rotate(-165deg) scaleY(-1);
+}
+.logo__letter {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 4px);
+  transform: translate(-50%, -50%);
+}

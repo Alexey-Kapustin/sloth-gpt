@@ -1,0 +1,97 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.panel {
+  margin: auto;
+  width: min(functions.rem(460), calc(100% - functions.rem(32)));
+  max-height: 80dvh;
+  overflow: auto;
+  padding: functions.space(6);
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--divider);
+  border-radius: variables.$radius-large;
+  box-shadow: 0 16px 70px #02061726;
+  &::backdrop {
+    background: var(--backdrop);
+  }
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: functions.space(4);
+    margin-bottom: functions.space(5);
+  }
+  &__close {
+    width: functions.rem(36);
+    border-radius: variables.$radius-round;
+    background: var(--soft);
+  }
+  &__title {
+    font-size: functions.rem(22);
+  }
+  &__description {
+    color: var(--text);
+    line-height: 1.6;
+  }
+  &__label {
+    display: grid;
+    gap: functions.space(2);
+  }
+  &__field {
+    width: 100%;
+    background: var(--soft);
+    padding: functions.rem(10) functions.space(3);
+    border: 1px solid var(--border);
+    border-radius: variables.$radius-medium;
+  }
+  &__save {
+    margin-top: functions.space(3);
+    background: var(--brand);
+    padding: functions.space(2) functions.space(4);
+    border-radius: functions.rem(16);
+    color: white;
+  }
+}
+.panel__list {
+  display: grid;
+  gap: functions.space(1);
+  margin-top: functions.space(3);
+  max-height: 48dvh;
+  overflow: auto;
+}
+.panel__list-action {
+  text-align: left;
+  padding: functions.rem(10);
+  border-radius: functions.rem(10);
+}
+.panel__list-action:hover {
+  background: var(--tint);
+}
+.panel__profile {
+  display: flex;
+  align-items: center;
+  gap: functions.space(3);
+}
+.panel__profile-avatar {
+  width: functions.rem(54);
+  height: functions.rem(54);
+  border-radius: variables.$radius-round;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-new(.workspace-modal) {
+    animation: modal-appear 180ms ease-out both;
+  }
+
+  ::view-transition-old(.workspace-modal) {
+    animation: modal-appear 140ms ease-in reverse both;
+  }
+}
+
+@keyframes modal-appear {
+  from {
+    opacity: 0;
+    transform: translateY(functions.rem(8)) scale(0.98);
+  }
+}

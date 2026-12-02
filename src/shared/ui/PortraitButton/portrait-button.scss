@@ -1,0 +1,32 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.portrait-button {
+  width: variables.$control-medium;
+  height: variables.$control-medium;
+  position: relative;
+  border-radius: variables.$radius-round;
+}
+.portrait-button__image {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+}
+.portrait-button--online::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: functions.rem(10);
+  height: functions.rem(10);
+  box-sizing: border-box;
+  border-radius: variables.$radius-round;
+  background: #22c55e;
+  border: 1.5px solid var(--surface);
+}
+
+.portrait-button--large {
+  width: variables.$control-large;
+  height: variables.$control-large;
+}

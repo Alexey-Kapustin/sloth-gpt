@@ -1,0 +1,34 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.conversation {
+  width: functions.content-width(functions.space(8));
+  margin-inline: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: functions.space(8) 0;
+  gap: functions.space(6);
+  position: relative;
+}
+.conversation__end {
+  position: absolute;
+  bottom: 0;
+}
+.conversation__empty {
+  margin: auto;
+  padding: functions.space(9) 0;
+  font-size: functions.rem(24);
+}
+@media (max-width: variables.$mobile-max) {
+  .conversation {
+    width: functions.content-width(functions.space(4));
+    gap: functions.space(5);
+  }
+}
+::view-transition-group(.chat-content),
+::view-transition-old(.chat-content),
+::view-transition-new(.chat-content) {
+  animation-duration: variables.$transition-duration;
+  animation-timing-function: ease-out;
+}

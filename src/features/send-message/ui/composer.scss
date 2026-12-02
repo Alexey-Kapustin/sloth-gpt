@@ -1,0 +1,79 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.composer {
+  width: functions.content-width(functions.space(8));
+  margin-inline: auto;
+  padding: functions.space(6) 0;
+  color: var(--text);
+}
+.composer__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: functions.space(1);
+  align-items: center;
+  min-height: functions.rem(64);
+  border: 1px solid var(--border);
+  padding: functions.rem(11);
+  border-radius: functions.rem(32);
+  box-shadow:
+    0 2px 4px -2px #1717170f,
+    0 4px 8px -2px #1717171a;
+}
+.composer__form:has(.composer__input:focus) {
+  border-color: var(--brand);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent),
+    0 2px 4px -2px #1717170f,
+    0 4px 8px -2px #1717171a;
+}
+.composer__input {
+  flex: 1 1 5rem;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  font-size: variables.$font-body;
+  font-weight: 500;
+}
+.composer__input:focus-visible {
+  outline: none;
+}
+.composer__input::placeholder {
+  color: var(--text);
+  opacity: 1;
+}
+.composer__send,
+.composer__send:hover:not(:disabled) {
+  background: var(--brand);
+}
+.composer__terms {
+  text-align: center;
+  margin-top: functions.space(2);
+  color: var(--muted);
+  font-weight: 500;
+  font-size: variables.$font-small;
+  letter-spacing: functions.rem(-0.084);
+  line-height: functions.rem(20);
+}
+.composer__terms-link:hover {
+  text-decoration: underline;
+}
+.composer__notice {
+  padding: functions.space(2) functions.space(3);
+  margin-bottom: functions.rem(6);
+  font-size: variables.$font-small;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .composer__form {
+    transition:
+      border-color variables.$transition-duration ease,
+      box-shadow variables.$transition-duration ease;
+  }
+}
+
+@media (max-width: variables.$mobile-max) {
+  .composer {
+    width: functions.content-width(functions.space(4));
+  }
+}

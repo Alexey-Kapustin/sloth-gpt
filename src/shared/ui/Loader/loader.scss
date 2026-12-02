@@ -1,0 +1,47 @@
+@use '@/shared/styles/variables';
+@use '@/shared/styles/functions';
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: functions.space(4);
+
+  &__mark {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: functions.rem(64);
+    height: functions.rem(64);
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 2px solid var(--divider);
+      border-top-color: var(--brand);
+      border-radius: variables.$radius-round;
+      animation: loader-orbit 1.4s linear infinite;
+    }
+  }
+
+  &__label {
+    color: var(--text);
+    font-size: variables.$font-small;
+    line-height: 1.5;
+    text-align: center;
+  }
+}
+
+@keyframes loader-orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader__mark::before {
+    animation: none;
+  }
+}
