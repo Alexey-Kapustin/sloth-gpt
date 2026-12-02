@@ -1,0 +1,15 @@
+@use '@/shared/styles/functions';
+
+.app__error {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: functions.space(4);
+  min-height: 100dvh;
+  padding: functions.space(5);
+  text-align: center;
+}
+
+.app__reload {
+  text-decoration: underline;
+}
