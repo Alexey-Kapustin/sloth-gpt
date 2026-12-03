@@ -5,3 +5,4 @@ dist-ssr
 .husky/_
 package-lock.json
 public/assets
+test-results

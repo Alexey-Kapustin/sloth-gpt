@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "prepare": "husky",
     "format": "eslint . --fix --fix-type layout && prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "@stylistic/eslint-plugin": "^6.0.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
