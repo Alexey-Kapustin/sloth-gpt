@@ -17,7 +17,7 @@ import {
   Strong,
 } from '@/shared/ui';
 import { bem } from '@/shared/lib/bem';
-import { initialChatId } from '@/entities/chat';
+import { initialChatId, useChatStore } from '@/entities/chat';
 import { links, shortcuts } from '@/widgets/navigation/constants';
 import type { NavigationProps } from '@/widgets/navigation/types';
 import { HistoryGroup } from '@/widgets/navigation/ui/HistoryGroup';
@@ -26,40 +26,15 @@ import '@/widgets/navigation/ui/navigation.scss';
 const rail = bem('rail');
 const sidebar = bem('sidebar');
 
-function sameNavigationProps(previous: NavigationProps, next: NavigationProps) {
-  if (
-    previous.active !== next.active ||
-    previous.drawer !== next.drawer ||
-    previous.select !== next.select ||
-    previous.open !== next.open ||
-    previous.create !== next.create ||
-    previous.toggleDrawer !== next.toggleDrawer
-  )
-    return false;
-
-  if (previous.chats === next.chats) return true;
-  if (previous.chats.length !== next.chats.length) return false;
-
-  return previous.chats.every((chat, index) => {
-    const other = next.chats[index];
-    return (
-      chat === other ||
-      (chat.id === other.id &&
-        chat.title === other.title &&
-        chat.period === other.period)
-    );
-  });
-}
-
 function ChatNavigation({
   active,
   select,
   open,
   create,
-  chats,
   drawer,
   toggleDrawer,
 }: NavigationProps) {
+  const chats = useChatStore((state) => state.summaries);
   const menuButton = useRef<HTMLButtonElement>(null);
   const wasOpen = useRef(drawer);
 
@@ -201,4 +176,4 @@ function ChatNavigation({
   );
 }
 
-export const Navigation = memo(ChatNavigation, sameNavigationProps);
+export const Navigation = memo(ChatNavigation);

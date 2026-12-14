@@ -2,7 +2,6 @@ import type { ChatSummary } from '@/entities/chat';
 import type { Panel } from '@/features/workspace-panel';
 
 export interface NavigationProps {
-  chats: ChatSummary[];
   active: string;
   select: (id: string) => void;
   open: (panel: Panel) => void;

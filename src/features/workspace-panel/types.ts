@@ -16,7 +16,6 @@ export type Panel =
   | 'Terms & Conditions';
 
 export interface WorkspacePanelProps {
-  chats: ChatSummary[];
   panel: Panel | null;
   close: () => void;
   select: (id: string) => void;
@@ -24,7 +23,6 @@ export interface WorkspacePanelProps {
 }
 
 export interface HistoryPanelProps {
-  chats: ChatSummary[];
   select: (id: string) => void;
 }
 

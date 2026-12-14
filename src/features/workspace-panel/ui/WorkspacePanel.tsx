@@ -18,7 +18,6 @@ import '@/features/workspace-panel/ui/panel.scss';
 
 export default function WorkspacePanel({
   panel,
-  chats,
   close,
   select,
   start,
@@ -64,7 +63,7 @@ export default function WorkspacePanel({
         />
       </Header>
       <Activity mode={panel === 'History' ? 'visible' : 'hidden'}>
-        <HistoryPanel chats={chats} select={select} />
+        <HistoryPanel select={select} />
       </Activity>
       <Activity mode={panel === 'Settings' ? 'visible' : 'hidden'}>
         <SettingsPanel />
@@ -73,10 +72,10 @@ export default function WorkspacePanel({
         <ProfilePanel />
       </Activity>
       <Activity mode={panel === 'Activity' ? 'visible' : 'hidden'}>
-        <ActivityPanel chats={chats} />
+        <ActivityPanel />
       </Activity>
       <Activity mode={panel === 'Calendar' ? 'visible' : 'hidden'}>
-        <CalendarPanel chats={chats} select={select} />
+        <CalendarPanel select={select} />
       </Activity>
       <Activity mode={panel === 'Notifications' ? 'visible' : 'hidden'}>
         <NotificationsPanel />

@@ -1,8 +1,10 @@
 import { Box, Button, Strong } from '@/shared/ui';
+import { useChatStore } from '@/entities/chat';
 import { panelClasses } from '@/features/workspace-panel/ui/panelClasses';
 import type { HistoryPanelProps } from '@/features/workspace-panel/types';
 
-export default function CalendarPanel({ chats, select }: HistoryPanelProps) {
+export default function CalendarPanel({ select }: HistoryPanelProps) {
+  const chats = useChatStore((state) => state.summaries);
   const today = chats.filter((chat) => chat.period === 'today');
 
   return (

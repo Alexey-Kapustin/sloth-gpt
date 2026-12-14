@@ -1,4 +1,5 @@
 import { Box, Button, Input, Text } from '@/shared/ui';
+import { useChatStore } from '@/entities/chat';
 import { panelClasses } from '@/features/workspace-panel/ui/panelClasses';
 import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type {
@@ -17,7 +18,8 @@ const HistoryResult = memo(({ chat, select }: HistoryResultProps) => {
   );
 });
 
-export default function HistoryPanel({ chats, select }: HistoryPanelProps) {
+export default function HistoryPanel({ select }: HistoryPanelProps) {
+  const chats = useChatStore((state) => state.summaries);
   const search = useRef<HTMLInputElement>(null);
 
   useLayoutEffect(() => {

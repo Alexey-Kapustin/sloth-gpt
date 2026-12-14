@@ -5,11 +5,10 @@ import {
   Activity,
   useCallback,
   useEffect,
-  useMemo,
   useState,
   ViewTransition,
 } from 'react';
-import { initialChatId, useChats } from '@/entities/chat';
+import { initialChatId, useChatStore } from '@/entities/chat';
 import WorkspacePanel, { type Panel } from '@/features/workspace-panel';
 import { Navigation, Toolbar } from '@/widgets/navigation';
 import { Thread } from '@/pages/chat/ui/Thread';
@@ -17,13 +16,13 @@ import '@/pages/chat/ui/workspace.scss';
 
 const workspace = bem('workspace');
 
+function resolveChatId(id: string) {
+  const { summaries } = useChatStore.getState();
+  return summaries.find((chat) => chat.id === id)?.id ?? summaries[0].id;
+}
+
 export default function ChatPage() {
-  const { chats, createChat, sendMessage } = useChats();
-  const [active, setActive] = useState(initialChatId);
-  const chat = useMemo(
-    () => chats.find((item) => item.id === active) ?? chats[0],
-    [chats, active],
-  );
+  const [activeId, setActiveId] = useState(() => resolveChatId(initialChatId));
   const [panel, setPanel] = useState<Panel | null>(null);
   const [drawer, setDrawer] = useState(false);
 
@@ -43,22 +42,24 @@ export default function ChatPage() {
   }, [drawer, closeDrawer]);
 
   const activateChat = useCallback((id: string) => {
-    setActive(id);
+    setActiveId(id);
     setDrawer(false);
     setPanel(null);
     window.scrollTo(0, 0);
   }, []);
 
   const select = useCallback(
-    (id: string) => startVisualTransition(() => activateChat(id)),
+    (id: string) =>
+      startVisualTransition(() => activateChat(resolveChatId(id))),
     [activateChat],
   );
 
   const start = useCallback(
     (title?: string) => {
-      startVisualTransition(() => activateChat(createChat(title)));
+      const id = useChatStore.getState().createChat(title);
+      startVisualTransition(() => activateChat(id));
     },
-    [activateChat, createChat],
+    [activateChat],
   );
 
   const open = useCallback((value: Panel) => {
@@ -81,8 +82,7 @@ export default function ChatPage() {
   return (
     <Box className={workspace()}>
       <Navigation
-        chats={chats}
-        active={chat.id}
+        active={activeId}
         select={select}
         open={open}
         create={start}
@@ -91,12 +91,7 @@ export default function ChatPage() {
       />
       <Main className={workspace('main')}>
         <Toolbar open={open} />
-        <Thread
-          key={chat.id}
-          chat={chat}
-          sendMessage={sendMessage}
-          terms={openTerms}
-        />
+        <Thread key={activeId} chatId={activeId} terms={openTerms} />
       </Main>
       <Activity mode={panel ? 'visible' : 'hidden'}>
         <ViewTransition
@@ -106,7 +101,6 @@ export default function ChatPage() {
         >
           <WorkspacePanel
             panel={panel}
-            chats={chats}
             close={closePanel}
             select={select}
             start={start}

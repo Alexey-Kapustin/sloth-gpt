@@ -38,6 +38,50 @@ test('the composer prevents sending a whitespace-only message', async ({
   await expect(send).toBeDisabled();
 });
 
+test('dictation can be retried after a start failure', async ({ page }) => {
+  await page.evaluate(() => {
+    let attempts = 0;
+    class MockSpeechRecognition {
+      onresult:
+        ((event: { results: { transcript: string }[][] }) => void) | null =
+        null;
+
+      start() {
+        attempts += 1;
+        if (attempts === 1) throw new DOMException('Microphone unavailable');
+        this.onresult?.({ results: [[{ transcript: 'world' }]] });
+      }
+
+      abort() {
+        document.documentElement.dataset.dictationAborted = 'true';
+      }
+    }
+
+    Object.defineProperty(window, 'SpeechRecognition', {
+      value: MockSpeechRecognition,
+    });
+  });
+
+  const draft = page.getByRole('textbox', { name: 'Message' });
+  const microphone = page.getByRole('button', { name: 'Dictate message' });
+  await draft.fill('Hello');
+  await microphone.click();
+  await expect(page.getByRole('status')).toContainText('Voice input stopped.');
+  await expect(microphone).toHaveAttribute('aria-pressed', 'false');
+  await expect(draft).toHaveValue('Hello');
+
+  await microphone.click();
+  await expect(draft).toHaveValue('Hello world');
+  const stop = page.getByRole('button', { name: 'Stop dictation' });
+  await expect(stop).toHaveAttribute('aria-pressed', 'true');
+  await stop.click();
+  await expect(microphone).toHaveAttribute('aria-pressed', 'false');
+  await expect(page.locator('html')).toHaveAttribute(
+    'data-dictation-aborted',
+    'true',
+  );
+});
+
 test('Escape closes the mobile sidebar and restores menu focus', async ({
   page,
 }) => {

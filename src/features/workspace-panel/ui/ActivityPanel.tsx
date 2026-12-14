@@ -1,10 +1,9 @@
 import { Text } from '@/shared/ui';
+import { useChatStore } from '@/entities/chat';
 import { panelClasses } from '@/features/workspace-panel/ui/panelClasses';
-import type { WorkspacePanelProps } from '@/features/workspace-panel/types';
 
-export default function ActivityPanel({
-  chats,
-}: Pick<WorkspacePanelProps, 'chats'>) {
+export default function ActivityPanel() {
+  const chats = useChatStore((state) => state.summaries);
   const today = chats.filter((chat) => chat.period === 'today');
 
   return (
